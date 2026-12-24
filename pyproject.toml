@@ -3,17 +3,17 @@ requires = ["setuptools >= 61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "Compass"
+name = "compass-sc"
 dynamic = ["version"]
-description = "In-Silico Modeling of Metabolic Heterogeneity using Single-Cell Transcriptomes"
+description = "In-Silico Modeling of Metabolic Heterogeneity using Single-Cell Transcriptomes (with HiGHS solver support)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {file = "LICENSE.md"}
+license = { file = "LICENSE.md" }
 authors = [
-    {name = "Wagner Lab"},
+    { name = "Wagner Lab" },
 ]
 maintainers = [
-    {name = "Charles Chien", email = "charleschien101@gmail.com"},
+    { name = "Charles Chien", email = "charleschien101@gmail.com" },
 ]
 urls.Documentation = "https://compass-wagnerlab.readthedocs.io/"
 urls.Source = "https://github.com/wagnerlab-berkeley/Compass"
@@ -62,6 +62,18 @@ test = [
     "pytest",
     "coverage",
 ]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "compass._version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["compass*"]
+
+[tool.setuptools.package-data]
+compass = ["Resources/**/*"]
 
 [tool.hatch.build.targets.wheel]
 packages = ['compass']
